@@ -8,7 +8,6 @@ import { FAQSection } from './components/sections/FAQSection';
 import { HeroSection } from './components/sections/HeroSection';
 import { HowItWorksSection } from './components/sections/HowItWorksSection';
 import { SolutionsSection } from './components/sections/SolutionsSection';
-import { TrustStrip } from './components/sections/TrustStrip';
 import { WhyTeesZoneSection } from './components/sections/WhyTeesZoneSection';
 
 export function App() {
@@ -17,7 +16,6 @@ export function App() {
       <Header />
       <main className="flex-1">
         <HeroSection />
-        <TrustStrip />
         <SolutionsSection />
         <WhyTeesZoneSection />
         <HowItWorksSection />

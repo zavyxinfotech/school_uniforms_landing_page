@@ -10,4 +10,18 @@
   --color-text-muted: #647089;
   --color-border: #E3E8F1;
   --color-success: #18A96B;
+
+  /* Hero & Navbar Redesign Design Tokens */
+  --hero-bg: #F5F5FF;
+  --hero-surface: #FFFFFF;
+  --hero-lavender: #E9E9FF;
+  --hero-navy: #10234F;
+  --hero-deep-navy: #172C61;
+  --hero-cta-yellow: #FFD51C;
+  --hero-cta-yellow-hover: #F5C800;
+  --hero-brand-magenta: #A10C48;
+  --hero-text-secondary: #53617C;
+  --hero-eyebrow-bg: #FFF1AC;
+  --hero-curve-blue: #7B96E8;
+  --hero-border: #CBD3E6;
 }

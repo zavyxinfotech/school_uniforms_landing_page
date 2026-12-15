@@ -4,10 +4,7 @@ export interface NavLinkItem {
   type: 'scroll' | 'link';
 }
 
-export const headerNavLinks: NavLinkItem[] = [
-  { label: 'Home', href: '#hero', type: 'scroll' },
-  { label: 'Contact', href: '#contact-strip', type: 'scroll' },
-];
+export const headerNavLinks: NavLinkItem[] = [];
 
 export const footerQuickLinks = [
   { label: 'Home', href: '#hero' },

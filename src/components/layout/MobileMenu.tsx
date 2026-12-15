@@ -1,8 +1,6 @@
 import { useEffect } from 'react';
-import { Phone, X } from 'lucide-react';
+import { ArrowRight, Phone, X } from 'lucide-react';
 import { contactConfig } from '../../config/contact';
-import { headerNavLinks } from '../../config/navigation';
-import { Button } from '../ui/Button';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -24,22 +22,28 @@ export function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuProps) {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   return (
     <div
-      className="fixed inset-0 z-50 md:hidden"
+      id="mobile-navigation-drawer"
+      className={`fixed inset-0 z-50 md:hidden transition-opacity duration-250 ${
+        isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+      }`}
       role="dialog"
       aria-modal="true"
+      aria-hidden={!isOpen}
       aria-label="Mobile navigation menu"
     >
       <div
-        className="fixed inset-0 bg-primary-dark/60 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-[#10234F]/40 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col bg-surface p-5 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-border pb-4">
+      <div
+        className={`fixed inset-y-0 right-0 flex w-full max-w-xs flex-col bg-white p-5 shadow-2xl transition-transform duration-300 ease-out ${
+          isOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        <div className="flex items-center justify-between border-b border-[#E6E9F5] pb-4">
           <img
             src="/images/teeszone-logo.png"
             alt="TeesZone — Elevate your style with custom tees"
@@ -51,48 +55,44 @@ export function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuProps) {
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-primary hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#10234F] transition-colors hover:bg-[#F5F5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
           >
-            <X className="h-6 w-6" aria-hidden="true" />
+            <X className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
           </button>
         </div>
 
-        <nav className="mt-6 flex flex-col gap-2" aria-label="Mobile primary navigation">
-          {headerNavLinks.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => {
-                onClose();
-                onNavigate(item.href);
-              }}
-              className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-left text-base font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-
-        <div className="mt-6 space-y-3 border-t border-border pt-6">
+        <div className="mt-6 flex flex-col gap-3">
           <a
             href={contactConfig.primaryPhone.href}
-            className="flex min-h-[44px] items-center gap-2.5 rounded-lg border border-border px-3.5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-background"
+            className="flex min-h-[46px] items-center gap-3 rounded-lg border border-[#CBD3E6] px-4 py-2.5 text-[15px] font-medium text-[#10234F] transition-colors hover:bg-[#F5F5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
           >
-            <Phone className="h-4 w-4 text-primary-light" aria-hidden="true" />
+            <Phone className="h-4 w-4 stroke-[1.75] text-[#10234F]" aria-hidden="true" />
             <span>{contactConfig.primaryPhone.display}</span>
           </a>
 
-          <Button
-            variant="primary"
-            size="md"
-            className="w-full"
+          <button
+            type="button"
             onClick={() => {
               onClose();
               onNavigate('#enquiry-form', 'input[name="institutionName"]');
             }}
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#FFD51C] px-5 py-3 text-[15px] font-medium text-[#10234F] shadow-[0_2px_10px_rgba(255,213,28,0.3)] transition-all duration-200 hover:bg-[#F5C800] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
           >
-            Request a Quotation
-          </Button>
+            <span>Request a Quotation</span>
+            <ArrowRight className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onNavigate('#solutions');
+            }}
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#CBD3E6] bg-white px-5 py-3 text-[15px] font-medium text-[#10234F] transition-colors duration-200 hover:bg-[#F5F5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
+          >
+            <span>Explore Our Solutions</span>
+            <ArrowRight className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </div>
