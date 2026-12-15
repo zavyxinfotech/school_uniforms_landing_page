@@ -1,55 +1,65 @@
-import { whyTeesZoneBenefits } from '../../data/benefits';
+import { useEffect, useRef, useState } from 'react';
 import { Container } from '../ui/Container';
-import { Icon } from '../ui/Icon';
-import { SectionHeading } from '../ui/SectionHeading';
+import { BenefitsTimeline } from './why-choose/BenefitsTimeline';
+import { StudentVisual } from './why-choose/StudentVisual';
+import { WhyChooseContent } from './why-choose/WhyChooseContent';
 
 export function WhyTeesZoneSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    );
+  });
+
+  useEffect(() => {
+    if (isVisible) return;
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.14 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isVisible]);
+
   return (
     <section
+      ref={sectionRef}
       id="why-teeszone"
-      className="scroll-mt-20 bg-gradient-to-br from-primary-dark via-primary to-primary-light py-14 text-white sm:py-16 lg:py-20"
+      className="relative scroll-mt-20 overflow-hidden bg-[#F5F4FF] py-14 sm:py-16 lg:py-24"
     >
-      <Container>
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Student portrait + Heading */}
-          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12 lg:col-span-6">
-            <div className="sm:col-span-5">
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-primary-dark shadow-lg">
-                <img
-                  src="/images/why-teeszone-student.jpg"
-                  alt="School student in neat uniform representing TeesZone apparel quality"
-                  className="aspect-[4/3] w-full object-cover object-top sm:aspect-[3/4]"
-                  width={480}
-                  height={640}
-                  loading="lazy"
-                />
-              </div>
-            </div>
+      {/* Subtle upper-right soft lavender ambient tint (no bottom waves) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[#E9E8FF]/65 blur-3xl"
+      />
 
-            <div className="sm:col-span-7">
-              <SectionHeading
-                eyebrow="WHY CHOOSE TEESZONE"
-                title="More Than Uniforms. A Complete Apparel Partnership."
-                align="left"
-                theme="dark"
-              />
-            </div>
+      <Container className="relative z-10">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-10">
+          {/* Left Column: Shared Organic Student Visual */}
+          <div className="lg:col-span-4">
+            <StudentVisual isVisible={isVisible} />
           </div>
 
-          {/* Right: 5 Benefits */}
-          <div className="lg:col-span-6 lg:border-l lg:border-white/15 lg:pl-10">
-            <ul className="space-y-4 sm:space-y-5">
-              {whyTeesZoneBenefits.map((benefit) => (
-                <li key={benefit.id} className="flex items-start gap-3.5 sm:items-center">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 text-accent">
-                    <Icon name={benefit.iconName} className="h-5 w-5" />
-                  </span>
-                  <span className="text-sm font-medium leading-snug text-slate-100 sm:text-base">
-                    {benefit.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          {/* Center Column: Eyebrow + Lightweight Heading + Yellow Underline */}
+          <div className="lg:col-span-4 lg:pl-2">
+            <WhyChooseContent isVisible={isVisible} />
+          </div>
+
+          {/* Right Column: 5-Item Vertical Timeline */}
+          <div className="lg:col-span-4">
+            <BenefitsTimeline isVisible={isVisible} />
           </div>
         </div>
       </Container>
