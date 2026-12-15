@@ -49,6 +49,14 @@
   .animate-hero-image {
     animation: heroImageReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
+
+  .animate-whatsapp-pulse {
+    animation: whatsappRingPulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  }
+
+  .animate-whatsapp-nudge {
+    animation: whatsappAttentionNudge 3.6s ease-in-out infinite;
+  }
 }
 
 @keyframes fadeUp {
@@ -92,5 +100,40 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes whatsappRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes whatsappAttentionNudge {
+  0%,
+  72%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  76% {
+    transform: rotate(-8deg) scale(1.05);
+  }
+  81% {
+    transform: rotate(8deg) scale(1.05);
+  }
+  86% {
+    transform: rotate(-5deg) scale(1.03);
+  }
+  91% {
+    transform: rotate(4deg) scale(1.02);
   }
 }

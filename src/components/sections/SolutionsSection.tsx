@@ -1,43 +1,101 @@
+import { useEffect, useRef, useState } from 'react';
 import { solutionsData } from '../../data/solutions';
 import { Container } from '../ui/Container';
-import { Icon } from '../ui/Icon';
-import { SectionHeading } from '../ui/SectionHeading';
+import { SolutionItemCard } from './solutions/SolutionItemCard';
+import { SolutionsBackground } from './solutions/SolutionsBackground';
 
 export function SolutionsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    );
+  });
+
+  useEffect(() => {
+    if (isVisible) return;
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isVisible]);
+
   return (
-    <section id="solutions" className="scroll-mt-20 bg-background py-14 sm:py-16 lg:py-20">
-      <Container>
-        <SectionHeading title="Complete School Apparel Solutions Under One Roof" />
+    <section
+      ref={sectionRef}
+      id="solutions"
+      className="relative scroll-mt-20 overflow-hidden bg-[#F6F6FF] py-14 sm:py-16 lg:py-24"
+    >
+      <SolutionsBackground />
 
-        <div className="mt-10 grid grid-cols-1 gap-4 min-[375px]:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {solutionsData.map((solution) => (
-            <article
-              key={solution.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/20 hover:shadow-card-hover"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                <img
-                  src={solution.image}
-                  alt={solution.imageAlt}
-                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-                  width={600}
-                  height={450}
-                  loading="lazy"
+      <Container className="relative z-10">
+        {/* Centered Editorial Heading */}
+        <div
+          className={`mx-auto max-w-[680px] text-center transition-all duration-700 ease-out ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
+          }`}
+        >
+          <h2 className="relative inline-block text-[26px] font-light leading-[1.24] tracking-[-0.02em] text-[#10234F] sm:text-[34px] lg:text-[40px] lg:leading-[1.2]">
+            <span>Complete School Apparel Solutions</span>
+            <br />
+            <span className="relative inline-block">
+              Under One Roof
+              {/* Subtle hand-drawn yellow curved underline */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 260 14"
+                fill="none"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute -bottom-2 left-1/2 h-2.5 w-[88%] -translate-x-1/2 sm:-bottom-2.5 sm:h-3"
+              >
+                <path
+                  d="M 4 10 C 82 3, 182 3, 256 9"
+                  stroke="#FFD51C"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
                 />
-                <div className="absolute bottom-2.5 right-2.5 flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-primary shadow-sm">
-                  <Icon name={solution.iconName} className="h-4 w-4" />
-                </div>
-              </div>
+              </svg>
+            </span>
 
-              <div className="flex flex-1 flex-col p-4 text-center sm:p-5">
-                <h3 className="text-sm font-bold text-primary sm:text-base lg:text-[17px]">
-                  {solution.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                  {solution.description}
-                </p>
-              </div>
-            </article>
+            {/* Subtle yellow sparkle ticks above top-right */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 28 24"
+              fill="none"
+              className="pointer-events-none absolute -right-5 -top-3 hidden h-5 w-6 sm:block lg:-right-8 lg:-top-4"
+            >
+              <path
+                d="M4 16 L8 6 M13 18 L21 11 M16 22 L24 20"
+                stroke="#FFD51C"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </h2>
+        </div>
+
+        {/* Open 4-Column Desktop / Stacked Horizontal-Row Mobile Layout */}
+        <div className="mt-10 grid grid-cols-1 gap-7 sm:mt-12 sm:gap-8 md:grid-cols-2 md:gap-x-8 md:gap-y-10 lg:mt-14 lg:grid-cols-4 lg:gap-7">
+          {solutionsData.map((solution, index) => (
+            <SolutionItemCard
+              key={solution.id}
+              solution={solution}
+              index={index}
+              isVisible={isVisible}
+            />
           ))}
         </div>
       </Container>
