@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Phone } from 'lucide-react';
 import { contactConfig } from '../../config/contact';
 import { useScrollToSection } from '../../hooks/useScrollToSection';
@@ -5,13 +6,28 @@ import { Container } from '../ui/Container';
 
 export function Header() {
   const scrollToSection = useScrollToSection();
+  const [isScrolled, setIsScrolled] = useState(false);
+
   const whatsappNumber = contactConfig.whatsappNumber || '917550067704';
   const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     contactConfig.whatsappPrefill
   )}`;
 
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 36);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E6E9F5] bg-white/95 backdrop-blur-md shadow-[0_2px_16px_rgba(16,35,79,0.04)]">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        isScrolled ? 'bg-[#F4F3FF]/88 backdrop-blur-md' : 'bg-transparent'
+      }`}
+    >
       <Container>
         <div className="flex h-16 items-center justify-between gap-2 sm:h-[74px] sm:gap-4">
           <a
@@ -39,7 +55,7 @@ export function Header() {
           >
             <a
               href={contactConfig.primaryPhone.href}
-              className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[14px] font-medium tracking-[0.01em] text-[#10234F] transition-colors duration-200 hover:text-[#A10C48] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[14.5px] font-medium tracking-[0.01em] text-[#10234F] transition-colors duration-200 hover:text-[#A10C48] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F] focus-visible:ring-offset-2"
             >
               <Phone className="h-4 w-4 stroke-[1.75] text-[#10234F]" aria-hidden="true" />
               <span>{contactConfig.primaryPhone.display}</span>

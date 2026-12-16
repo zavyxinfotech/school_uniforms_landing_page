@@ -37,7 +37,7 @@ export function SolutionsSection() {
     <section
       ref={sectionRef}
       id="solutions"
-      className="relative scroll-mt-20 overflow-hidden bg-[#F6F6FF] py-14 sm:py-16 lg:py-24"
+      className="relative scroll-mt-20 overflow-hidden bg-[#F4F3FF] py-10 sm:py-12 lg:py-16"
     >
       <SolutionsBackground />
 

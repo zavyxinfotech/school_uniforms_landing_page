@@ -15,9 +15,10 @@ export const footerQuickLinks = [
 ] as const;
 
 export const footerSchoolUniformLinks = [
-  { label: 'Customised School Uniforms', href: '#solutions' },
-  { label: 'Sports & House Uniforms', href: '#solutions' },
-  { label: 'School Event T-Shirts', href: '#solutions' },
-  { label: 'Custom Designs & Branding', href: '#solutions' },
-  { label: 'School Uniform Solutions', href: '#why-teeszone' },
+  { label: 'Corporate Polo T-shirts', href: 'https://www.teeszone.in/category/corporate', external: true },
+  { label: 'Custom Corporate Uniforms', href: 'https://www.teeszone.in/', external: true },
+  { label: 'Blank Apparel Wholesale', href: 'https://www.teeszone.in/', external: true },
+  { label: 'Promotional & Event T-shirts', href: '#solutions', external: false },
+  { label: 'School / Institutional Apparel', href: '#solutions', external: false },
+  { label: 'Sportswear', href: '#solutions', external: false },
 ] as const;

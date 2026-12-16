@@ -36,9 +36,9 @@ export function HowItWorksSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="relative scroll-mt-20 overflow-hidden bg-[#F7F7FF] py-14 sm:py-16 lg:py-24"
+      className="relative scroll-mt-20 overflow-hidden bg-[#F4F3FF] py-10 sm:py-12 lg:py-16"
     >
-      {/* Subtle upper-corner lavender & yellow accents (NO bottom waves) */}
+      {/* Subtle upper-corner lavender tint (no yellow corner lines) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden select-none"
@@ -47,24 +47,17 @@ export function HowItWorksSection() {
           viewBox="0 0 1440 420"
           fill="none"
           preserveAspectRatio="none"
-          className="absolute inset-x-0 top-0 h-[280px] w-full sm:h-[340px]"
+          className="absolute inset-x-0 top-0 h-[260px] w-full sm:h-[300px]"
         >
           <path
             d="M 0 0 L 290 0 C 215 65, 130 98, 45 142 C 18 156, 6 172, 0 190 Z"
             fill="#EAEBFF"
-            opacity="0.7"
-          />
-          <path
-            d="M 24 148 C 102 96, 195 86, 265 44"
-            stroke="#FFD51C"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            opacity="0.85"
+            opacity="0.55"
           />
           <path
             d="M 1180 0 L 1440 0 L 1440 165 C 1345 140, 1245 78, 1180 0 Z"
             fill="#EAEBFF"
-            opacity="0.55"
+            opacity="0.45"
           />
         </svg>
       </div>

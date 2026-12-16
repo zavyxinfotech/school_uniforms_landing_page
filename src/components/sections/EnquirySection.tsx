@@ -37,7 +37,7 @@ export function EnquirySection() {
       ref={sectionRef}
       id="enquiry-form"
       aria-label="Academic year campaign and quotation enquiry"
-      className="scroll-mt-20 bg-[#F3F3FF] py-8 sm:py-10 lg:py-10"
+      className="scroll-mt-20 bg-[#F4F3FF] py-8 sm:py-10 lg:py-12"
     >
       <Container>
         <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-0">

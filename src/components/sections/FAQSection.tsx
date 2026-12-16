@@ -37,7 +37,7 @@ export function FAQSection() {
     <section
       ref={sectionRef}
       id="faqs"
-      className="relative scroll-mt-20 overflow-hidden bg-[#F7F6FF] py-14 sm:py-16 lg:py-22"
+      className="relative scroll-mt-20 overflow-hidden bg-[#F4F3FF] py-10 sm:py-12 lg:py-16"
     >
       {/* Subtle ambient lavender radial lighting */}
       <div

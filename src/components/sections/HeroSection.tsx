@@ -8,7 +8,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-[#F5F5FF] pb-7 sm:pb-10 lg:pb-10"
+      className="relative overflow-hidden bg-[#F4F3FF] pt-16 pb-7 sm:pt-[74px] sm:pb-10 lg:pb-10"
     >
       <HeroDecorations />
 
