@@ -12,17 +12,17 @@ export function Header() {
   )}`;
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F3F1FF]">
+    <header className="sticky top-0 z-40 border-b border-[#E3E6F5] bg-[#F4F3FF] shadow-[0_2px_12px_rgba(16,35,79,0.05)]">
       <Container>
         <div className="flex h-16 items-center justify-between gap-2 sm:h-[74px] sm:gap-4">
           <a
-            href="#hero"
+            href="#hero-video"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection('#hero');
+              scrollToSection('#hero-video');
             }}
             aria-label="TeesZone Home"
-            className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172747] focus-visible:ring-offset-2"
+            className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F] focus-visible:ring-offset-2"
           >
             <img
               src="/images/teeszone-logo.png"
@@ -40,16 +40,16 @@ export function Header() {
           >
             <a
               href={contactConfig.primaryPhone.href}
-              className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[14.5px] font-medium tracking-[0.01em] text-[#172747] transition-colors duration-200 hover:text-[#94152F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172747] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[14.5px] font-medium tracking-[0.01em] text-[#10234F] transition-colors duration-200 hover:text-[#A10C48] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F] focus-visible:ring-offset-2"
             >
-              <Phone className="h-4 w-4 stroke-[1.75] text-[#172747]" aria-hidden="true" />
+              <Phone className="h-4 w-4 stroke-[1.75] text-[#10234F]" aria-hidden="true" />
               <span>{contactConfig.primaryPhone.display}</span>
             </a>
 
             <button
               type="button"
               onClick={() => scrollToSection('#enquiry-form', 'input[name="institutionName"]')}
-              className="inline-flex min-h-[42px] items-center justify-center whitespace-nowrap rounded-lg bg-[#FFD51C] px-5 py-2.5 text-[14px] font-medium text-[#172747] shadow-[0_2px_8px_rgba(255,213,28,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F5C800] hover:shadow-[0_6px_16px_rgba(255,213,28,0.36)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172747] focus-visible:ring-offset-2"
+              className="inline-flex min-h-[42px] items-center justify-center whitespace-nowrap rounded-lg bg-[#FFD51C] px-5 py-2.5 text-[14px] font-medium text-[#10234F] shadow-[0_2px_8px_rgba(255,213,28,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F5C800] hover:shadow-[0_6px_16px_rgba(255,213,28,0.36)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F] focus-visible:ring-offset-2"
             >
               Request a Quotation
             </button>
@@ -63,12 +63,9 @@ export function Header() {
             <a
               href={contactConfig.primaryPhone.href}
               aria-label={`Call TeesZone at ${contactConfig.primaryPhone.display}`}
-              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center text-[#172747] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172747]"
+              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center text-[#10234F] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
             >
-              <Phone
-                className="animate-phone-ring h-[21px] w-[21px] stroke-[1.7]"
-                aria-hidden="true"
-              />
+              <Phone className="h-[21px] w-[21px] stroke-[1.7]" aria-hidden="true" />
             </a>
 
             <a
@@ -76,7 +73,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with TeesZone on WhatsApp"
-              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center text-[#172747] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172747]"
+              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center text-[#10234F] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -85,7 +82,7 @@ export function Header() {
                 strokeWidth="1.7"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="animate-whatsapp-icon-pulse h-[22px] w-[22px]"
+                className="h-[22px] w-[22px]"
                 aria-hidden="true"
               >
                 <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
