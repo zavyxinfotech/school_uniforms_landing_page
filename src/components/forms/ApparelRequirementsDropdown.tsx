@@ -108,15 +108,14 @@ export function ApparelRequirementsDropdown({
         onClick={() => setIsOpen((prev) => !prev)}
         onKeyDown={handleTriggerKeyDown}
         className={cn(
-          'flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-lg border bg-white px-3.5 py-2 text-left text-[13.5px] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#09265A]/15',
+          'flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-none border-0 border-b bg-transparent pl-0 pr-1 py-2.5 text-left text-[14px] transition-colors duration-200 focus:outline-none',
           isOpen
-            ? 'border-[#09265A] ring-2 ring-[#09265A]/15'
-            : 'border-[#DDE1EC] hover:border-[#B8C1D9]',
+            ? 'border-[#09265A]'
+            : 'border-[#CBD3E6] hover:border-[#8D99B8]',
           error && 'border-red-500'
         )}
       >
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
-          <Shirt className="h-4 w-4 shrink-0 stroke-[1.6] text-[#66718A]" aria-hidden="true" />
+        <div className="flex min-w-0 flex-1 items-center">
           {value.length === 0 ? (
             <span className="truncate font-normal text-[#66718A]/80">
               Select apparel requirements

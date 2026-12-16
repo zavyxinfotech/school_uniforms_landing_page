@@ -1,18 +1,6 @@
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  AlertCircle,
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  Loader2,
-  Mail,
-  MapPin,
-  Pencil,
-  Phone,
-  Send,
-  User,
-} from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { trackEvent } from '../../lib/analytics';
 import { cn } from '../../lib/utils';
@@ -27,8 +15,8 @@ interface SchoolEnquiryFormProps {
   isVisible?: boolean;
 }
 
-const inputWithIconClass =
-  'min-h-[40px] w-full rounded-lg border border-[#DDE1EC] bg-white pl-10 pr-3.5 py-2 text-[13.5px] font-normal text-[#10234B] placeholder:text-[#66718A]/75 transition-all duration-200 hover:border-[#B8C1D9] focus:border-[#09265A] focus:outline-none focus:ring-2 focus:ring-[#09265A]/15';
+const bottomBorderInputClass =
+  'min-h-[42px] w-full rounded-none border-0 border-b border-[#CBD3E6] bg-transparent pl-0 pr-2 py-2 text-[14px] font-normal text-[#10234B] placeholder:text-[#66718A]/75 transition-colors duration-200 hover:border-[#8D99B8] focus:border-[#09265A] focus:outline-none focus:ring-0';
 
 export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) {
   const [submissionResult, setSubmissionResult] = useState<EnquirySubmissionResult | null>(null);
@@ -81,14 +69,14 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
 
   return (
     <div
-      className={`flex h-full flex-col justify-between bg-white p-5 transition-all duration-700 ease-out sm:p-6 lg:p-7 ${
+      className={`flex h-full flex-col justify-between bg-white px-5 py-7 transition-all duration-700 ease-out sm:px-7 sm:py-8 lg:px-10 lg:py-8 ${
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
       }`}
     >
       <div>
         {/* Form Header */}
-        <div className="mb-4">
-          <h3 className="relative inline-block text-[21px] font-light tracking-[-0.015em] text-[#10234B] sm:text-[24px]">
+        <div className="mb-5">
+          <h3 className="relative inline-block text-[22px] font-light tracking-[-0.015em] text-[#10234B] sm:text-[26px]">
             <span>Request a School Uniform Quotation</span>
             <svg
               aria-hidden="true"
@@ -137,7 +125,7 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
           </div>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-3">
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
           {/* Honeypot anti-spam field */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="website-field">Website</label>
@@ -156,43 +144,31 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
             required
             error={errors.institutionName?.message}
           >
-            <div className="relative">
-              <Building2
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.6] text-[#66718A]"
-                aria-hidden="true"
-              />
-              <input
-                id="institutionName"
-                type="text"
-                placeholder="e.g. Sri Vidya Model Matriculation School"
-                aria-invalid={Boolean(errors.institutionName)}
-                className={cn(inputWithIconClass, errors.institutionName && 'border-red-500')}
-                {...register('institutionName')}
-              />
-            </div>
+            <input
+              id="institutionName"
+              type="text"
+              placeholder="e.g. Sri Vidya Model Matriculation School"
+              aria-invalid={Boolean(errors.institutionName)}
+              className={cn(bottomBorderInputClass, errors.institutionName && 'border-red-500')}
+              {...register('institutionName')}
+            />
           </FormField>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
             <FormField
               label="Contact Person"
               htmlFor="contactPerson"
               required
               error={errors.contactPerson?.message}
             >
-              <div className="relative">
-                <User
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.6] text-[#66718A]"
-                  aria-hidden="true"
-                />
-                <input
-                  id="contactPerson"
-                  type="text"
-                  placeholder="Principal / Administrator Name"
-                  aria-invalid={Boolean(errors.contactPerson)}
-                  className={cn(inputWithIconClass, errors.contactPerson && 'border-red-500')}
-                  {...register('contactPerson')}
-                />
-              </div>
+              <input
+                id="contactPerson"
+                type="text"
+                placeholder="Principal / Administrator Name"
+                aria-invalid={Boolean(errors.contactPerson)}
+                className={cn(bottomBorderInputClass, errors.contactPerson && 'border-red-500')}
+                {...register('contactPerson')}
+              />
             </FormField>
 
             <FormField
@@ -201,46 +177,34 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
               required
               error={errors.mobileNumber?.message}
             >
-              <div className="relative">
-                <Phone
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.6] text-[#66718A]"
-                  aria-hidden="true"
-                />
-                <input
-                  id="mobileNumber"
-                  type="tel"
-                  inputMode="tel"
-                  placeholder="+91 10-digit mobile number"
-                  aria-invalid={Boolean(errors.mobileNumber)}
-                  className={cn(inputWithIconClass, errors.mobileNumber && 'border-red-500')}
-                  {...register('mobileNumber')}
-                />
-              </div>
+              <input
+                id="mobileNumber"
+                type="tel"
+                inputMode="tel"
+                placeholder="+91 10-digit mobile number"
+                aria-invalid={Boolean(errors.mobileNumber)}
+                className={cn(bottomBorderInputClass, errors.mobileNumber && 'border-red-500')}
+                {...register('mobileNumber')}
+              />
             </FormField>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
             <FormField
               label="Email Address"
               htmlFor="emailAddress"
               required
               error={errors.emailAddress?.message}
             >
-              <div className="relative">
-                <Mail
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.6] text-[#66718A]"
-                  aria-hidden="true"
-                />
-                <input
-                  id="emailAddress"
-                  type="email"
-                  inputMode="email"
-                  placeholder="office@school.edu.in"
-                  aria-invalid={Boolean(errors.emailAddress)}
-                  className={cn(inputWithIconClass, errors.emailAddress && 'border-red-500')}
-                  {...register('emailAddress')}
-                />
-              </div>
+              <input
+                id="emailAddress"
+                type="email"
+                inputMode="email"
+                placeholder="office@school.edu.in"
+                aria-invalid={Boolean(errors.emailAddress)}
+                className={cn(bottomBorderInputClass, errors.emailAddress && 'border-red-500')}
+                {...register('emailAddress')}
+              />
             </FormField>
 
             <FormField
@@ -249,20 +213,14 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
               required
               error={errors.cityDistrict?.message}
             >
-              <div className="relative">
-                <MapPin
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.6] text-[#66718A]"
-                  aria-hidden="true"
-                />
-                <input
-                  id="cityDistrict"
-                  type="text"
-                  placeholder="e.g. Erode, Tamil Nadu"
-                  aria-invalid={Boolean(errors.cityDistrict)}
-                  className={cn(inputWithIconClass, errors.cityDistrict && 'border-red-500')}
-                  {...register('cityDistrict')}
-                />
-              </div>
+              <input
+                id="cityDistrict"
+                type="text"
+                placeholder="e.g. Erode, Tamil Nadu"
+                aria-invalid={Boolean(errors.cityDistrict)}
+                className={cn(bottomBorderInputClass, errors.cityDistrict && 'border-red-500')}
+                {...register('cityDistrict')}
+              />
             </FormField>
           </div>
 
@@ -297,26 +255,20 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
             htmlFor="additionalInformation"
             error={errors.additionalInformation?.message}
           >
-            <div className="relative">
-              <Pencil
-                className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 stroke-[1.6] text-[#66718A]"
-                aria-hidden="true"
-              />
-              <textarea
-                id="additionalInformation"
-                rows={2}
-                placeholder="Share preferred colours, fabric requirements, or timeline..."
-                className={cn(inputWithIconClass, 'min-h-[68px] resize-y py-2')}
-                {...register('additionalInformation')}
-              />
-            </div>
+            <textarea
+              id="additionalInformation"
+              rows={3}
+              placeholder="Share preferred colours, fabric requirements, or timeline..."
+              className={cn(bottomBorderInputClass, 'min-h-[80px] resize-y py-2')}
+              {...register('additionalInformation')}
+            />
           </FormField>
 
-          <div className="pt-1">
+          <div className="pt-2">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg bg-[#FFD522] px-6 py-3 text-[15px] font-medium text-[#09265A] shadow-[0_4px_14px_rgba(255,213,34,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFE047] hover:shadow-[0_8px_22px_rgba(255,213,34,0.4)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09265A] focus-visible:ring-offset-2 sm:w-auto sm:min-w-[210px]"
+              className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg bg-[#FFD522] px-7 py-3 text-[15px] font-medium text-[#09265A] shadow-[0_4px_14px_rgba(255,213,34,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFE047] hover:shadow-[0_8px_22px_rgba(255,213,34,0.4)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09265A] focus-visible:ring-offset-2 sm:w-auto sm:min-w-[215px]"
             >
               {isSubmitting ? (
                 <>

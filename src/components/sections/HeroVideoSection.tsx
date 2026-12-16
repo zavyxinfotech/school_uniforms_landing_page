@@ -54,7 +54,7 @@ export function HeroVideoSection() {
       aria-label="TeesZone school uniforms showcase video"
       className="video-section relative w-full max-w-none overflow-hidden bg-[#091E4A]"
     >
-      <div className="relative h-[300px] w-full max-w-none min-[375px]:h-[340px] sm:h-[430px] md:h-[500px] lg:h-[580px] xl:h-[660px] 2xl:h-[740px]">
+      <div className="relative h-[235px] w-full max-w-none min-[375px]:h-[255px] min-[430px]:h-[285px] sm:h-[380px] md:h-[480px] lg:h-[580px] xl:h-[660px] 2xl:h-[740px]">
         <video
           ref={videoRef}
           src="/videos/teeszone-hero.mp4"
@@ -64,7 +64,7 @@ export function HeroVideoSection() {
           playsInline
           loop
           preload="metadata"
-          className="video-element block h-full w-full max-w-none object-cover object-center"
+          className="video-element block h-full w-full max-w-none object-cover object-[50%_28%] lg:object-center"
         />
 
         {/* Subtle bottom gradient scrim for pure white service text legibility */}

@@ -1,6 +1,5 @@
 import { ArrowRight } from 'lucide-react';
 import { useScrollToSection } from '../../../hooks/useScrollToSection';
-import { Apparel3DIllustration } from './Apparel3DIllustration';
 
 interface PromotionalPanelProps {
   isVisible: boolean;
@@ -11,7 +10,7 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
 
   return (
     <div
-      className={`relative flex h-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#09265A] via-[#08214F] to-[#071C45] p-5 text-white transition-all duration-700 ease-out sm:p-6 lg:p-7 ${
+      className={`relative flex h-full flex-col justify-center gap-6 overflow-hidden bg-gradient-to-br from-[#09265A] via-[#08214F] to-[#071C45] px-5 py-7 text-white transition-all duration-700 ease-out sm:px-7 sm:py-8 lg:gap-7 lg:px-8 lg:py-8 ${
         isVisible ? 'translate-x-0 opacity-100' : '-translate-x-5 opacity-0'
       }`}
     >
@@ -43,11 +42,11 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
 
       {/* Top Text Content */}
       <div className="relative z-10 max-w-md">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#FFD522] sm:text-[12px]">
+        <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#FFD522] sm:text-[13.5px]">
           PLANNING FOR THE
         </p>
 
-        <h2 className="mt-2 text-[28px] font-light uppercase leading-[1.14] tracking-[-0.015em] text-white sm:text-[32px] xl:text-[34px]">
+        <h2 className="mt-2 text-[32px] font-light uppercase leading-[1.12] tracking-[-0.015em] text-white sm:text-[36px] xl:text-[42px]">
           2027–28
           <br />
           <span className="relative inline-block">
@@ -57,7 +56,7 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
               viewBox="0 0 240 12"
               fill="none"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute -bottom-1.5 left-0 h-2 w-[78%]"
+              className="pointer-events-none absolute -bottom-1.5 left-0 h-2.5 w-[78%]"
             >
               <path
                 d="M 2 9 C 72 3, 162 3, 238 8"
@@ -69,18 +68,18 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
           </span>
         </h2>
 
-        <p className="mt-4 text-[14px] font-normal leading-[1.5] text-white/95 sm:text-[14.5px]">
+        <p className="mt-4 text-[15px] font-normal leading-[1.5] text-white/95 sm:text-[16.5px]">
           Start planning your school&apos;s apparel requirements with TeesZone.
         </p>
-        <p className="mt-1.5 text-[13px] font-light leading-[1.5] text-slate-300 sm:text-[13.5px]">
+        <p className="mt-1.5 text-[14px] font-light leading-[1.5] text-slate-200 sm:text-[15.5px]">
           Let&apos;s create uniforms that represent your institution with pride.
         </p>
 
-        <div className="mt-4">
+        <div className="mt-5">
           <button
             type="button"
             onClick={() => scrollToSection('#enquiry-form', 'input[name="institutionName"]')}
-            className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#FFD522] px-4 py-2 text-[12px] font-medium uppercase tracking-[0.04em] text-[#09265A] shadow-[0_6px_18px_rgba(255,213,34,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFE047] hover:shadow-[0_10px_24px_rgba(255,213,34,0.38)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD522] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09265A] sm:text-[12.5px]"
+            className="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#FFD522] px-6 py-2.5 text-[13px] font-medium uppercase tracking-[0.04em] text-[#09265A] shadow-[0_6px_18px_rgba(255,213,34,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFE047] hover:shadow-[0_10px_24px_rgba(255,213,34,0.38)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD522] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09265A] sm:w-auto sm:text-[14px]"
           >
             <span>DISCUSS YOUR REQUIREMENTS</span>
             <ArrowRight
@@ -91,14 +90,22 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
         </div>
       </div>
 
-      {/* Bottom 3D Apparel Illustration */}
+      {/* Prominent Transparent Folded School Uniform Product Image */}
       <div
-        className={`relative z-10 mt-4 transition-all duration-700 ease-out lg:mt-3 ${
+        className={`relative z-10 mx-auto w-full max-w-[280px] transition-all duration-700 ease-out sm:max-w-[330px] lg:max-w-[370px] ${
           isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
         }`}
         style={{ transitionDelay: '150ms' }}
       >
-        <Apparel3DIllustration />
+        <img
+          src="/images/folded-school-uniform.png"
+          alt="Folded sky-blue and navy school uniform polo shirt with matching navy shorts"
+          className="block h-auto w-full object-contain drop-shadow-[0_18px_32px_rgba(4,12,34,0.45)]"
+          width={800}
+          height={640}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </div>
   );

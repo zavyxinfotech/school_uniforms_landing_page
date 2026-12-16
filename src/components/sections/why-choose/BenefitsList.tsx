@@ -106,7 +106,7 @@ export function BenefitsList({ sectionRef }: BenefitsListProps) {
 
             <span
               className={cn(
-                'text-[12.5px] leading-[1.38] transition-colors duration-500 min-[375px]:text-[13.5px] sm:text-[16px] lg:text-[21px] lg:leading-[1.35] xl:text-[23px]',
+                'text-[12.5px] leading-[1.38] transition-colors duration-500 min-[375px]:text-[13.5px] sm:text-[15px] lg:text-[22px] lg:leading-[1.38] xl:text-[24px] 2xl:text-[25px]',
                 isActive ? 'font-medium text-[#13254F]' : 'font-normal text-[#59647B]'
               )}
             >
