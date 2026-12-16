@@ -11,7 +11,7 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
 
   return (
     <div
-      className={`relative flex h-full flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-br from-[#09265A] via-[#08214F] to-[#071C45] p-6 text-white transition-all duration-700 ease-out sm:p-8 lg:rounded-none lg:rounded-l-[24px] lg:p-9 ${
+      className={`relative flex h-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#09265A] via-[#08214F] to-[#071C45] p-5 text-white transition-all duration-700 ease-out sm:p-6 lg:p-7 ${
         isVisible ? 'translate-x-0 opacity-100' : '-translate-x-5 opacity-0'
       }`}
     >
@@ -47,7 +47,7 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
           PLANNING FOR THE
         </p>
 
-        <h2 className="mt-2.5 text-[30px] font-light uppercase leading-[1.15] tracking-[-0.015em] text-white sm:text-[34px] xl:text-[38px]">
+        <h2 className="mt-2 text-[28px] font-light uppercase leading-[1.14] tracking-[-0.015em] text-white sm:text-[32px] xl:text-[34px]">
           2027–28
           <br />
           <span className="relative inline-block">
@@ -57,7 +57,7 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
               viewBox="0 0 240 12"
               fill="none"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute -bottom-2 left-0 h-2.5 w-[78%]"
+              className="pointer-events-none absolute -bottom-1.5 left-0 h-2 w-[78%]"
             >
               <path
                 d="M 2 9 C 72 3, 162 3, 238 8"
@@ -69,18 +69,18 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
           </span>
         </h2>
 
-        <p className="mt-6 text-[14.5px] font-normal leading-[1.55] text-white/95 sm:text-[15px]">
+        <p className="mt-4 text-[14px] font-normal leading-[1.5] text-white/95 sm:text-[14.5px]">
           Start planning your school&apos;s apparel requirements with TeesZone.
         </p>
-        <p className="mt-2 text-[13.5px] font-light leading-[1.55] text-slate-300 sm:text-[14px]">
+        <p className="mt-1.5 text-[13px] font-light leading-[1.5] text-slate-300 sm:text-[13.5px]">
           Let&apos;s create uniforms that represent your institution with pride.
         </p>
 
-        <div className="mt-6">
+        <div className="mt-4">
           <button
             type="button"
             onClick={() => scrollToSection('#enquiry-form', 'input[name="institutionName"]')}
-            className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#FFD522] px-5 py-2.5 text-[12.5px] font-medium uppercase tracking-[0.04em] text-[#09265A] shadow-[0_6px_18px_rgba(255,213,34,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFE047] hover:shadow-[0_10px_24px_rgba(255,213,34,0.38)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD522] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09265A] sm:text-[13px]"
+            className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#FFD522] px-4 py-2 text-[12px] font-medium uppercase tracking-[0.04em] text-[#09265A] shadow-[0_6px_18px_rgba(255,213,34,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFE047] hover:shadow-[0_10px_24px_rgba(255,213,34,0.38)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD522] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09265A] sm:text-[12.5px]"
           >
             <span>DISCUSS YOUR REQUIREMENTS</span>
             <ArrowRight
@@ -93,7 +93,7 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
 
       {/* Bottom 3D Apparel Illustration */}
       <div
-        className={`relative z-10 mt-8 transition-all duration-700 ease-out lg:mt-6 ${
+        className={`relative z-10 mt-4 transition-all duration-700 ease-out lg:mt-3 ${
           isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
         }`}
         style={{ transitionDelay: '150ms' }}

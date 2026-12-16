@@ -37,10 +37,10 @@ export function EnquirySection() {
       ref={sectionRef}
       id="enquiry-form"
       aria-label="Academic year campaign and quotation enquiry"
-      className="scroll-mt-20 bg-[#F3F3FF] py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-20 bg-[#F3F3FF] py-8 sm:py-10 lg:py-10"
     >
       <Container>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-0 lg:overflow-hidden lg:rounded-[24px] lg:bg-white lg:shadow-[0_20px_60px_rgba(9,38,90,0.08)]">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-0">
           <div className="lg:w-[38%] lg:shrink-0">
             <PromotionalPanel isVisible={isVisible} />
           </div>

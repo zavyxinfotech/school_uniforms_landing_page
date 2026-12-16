@@ -28,7 +28,7 @@ interface SchoolEnquiryFormProps {
 }
 
 const inputWithIconClass =
-  'min-h-[44px] w-full rounded-lg border border-[#DDE1EC] bg-white pl-10 pr-3.5 py-2.5 text-[13.5px] font-normal text-[#10234B] placeholder:text-[#66718A]/75 transition-all duration-200 hover:border-[#B8C1D9] focus:border-[#09265A] focus:outline-none focus:ring-2 focus:ring-[#09265A]/15';
+  'min-h-[40px] w-full rounded-lg border border-[#DDE1EC] bg-white pl-10 pr-3.5 py-2 text-[13.5px] font-normal text-[#10234B] placeholder:text-[#66718A]/75 transition-all duration-200 hover:border-[#B8C1D9] focus:border-[#09265A] focus:outline-none focus:ring-2 focus:ring-[#09265A]/15';
 
 export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) {
   const [submissionResult, setSubmissionResult] = useState<EnquirySubmissionResult | null>(null);
@@ -81,14 +81,14 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
 
   return (
     <div
-      className={`flex h-full flex-col justify-between rounded-[20px] bg-white p-5 transition-all duration-700 ease-out sm:p-7 lg:rounded-none lg:rounded-r-[24px] lg:p-9 ${
+      className={`flex h-full flex-col justify-between bg-white p-5 transition-all duration-700 ease-out sm:p-6 lg:p-7 ${
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
       }`}
     >
       <div>
         {/* Form Header */}
-        <div className="mb-5">
-          <h3 className="relative inline-block text-[22px] font-light tracking-[-0.015em] text-[#10234B] sm:text-[26px]">
+        <div className="mb-3.5">
+          <h3 className="relative inline-block text-[21px] font-light tracking-[-0.015em] text-[#10234B] sm:text-[24px]">
             <span>Request a School Uniform Quotation</span>
             <svg
               aria-hidden="true"
@@ -140,7 +140,7 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
           </div>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-3">
           {/* Honeypot anti-spam field */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="website-field">Website</label>
@@ -307,9 +307,9 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
               />
               <textarea
                 id="additionalInformation"
-                rows={3}
+                rows={2}
                 placeholder="Share preferred colours, fabric requirements, or timeline..."
-                className={cn(inputWithIconClass, 'min-h-[88px] resize-y py-2.5')}
+                className={cn(inputWithIconClass, 'min-h-[68px] resize-y py-2')}
                 {...register('additionalInformation')}
               />
             </div>

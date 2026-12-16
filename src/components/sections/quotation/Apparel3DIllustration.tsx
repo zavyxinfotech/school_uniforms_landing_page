@@ -19,7 +19,7 @@ export function Apparel3DIllustration() {
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative mx-auto w-full max-w-[260px] select-none sm:max-w-[290px] lg:max-w-[310px]"
+      className="relative mx-auto w-full max-w-[205px] select-none sm:max-w-[225px] lg:max-w-[240px]"
       aria-hidden="true"
     >
       <svg
