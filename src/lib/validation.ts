@@ -10,11 +10,12 @@ export const APPAREL_REQUIREMENT_OPTIONS = [
 ] as const;
 
 export const STUDENT_STRENGTH_OPTIONS = [
-  'Under 250 Students',
-  '250 – 500 Students',
-  '500 – 1,000 Students',
-  '1,000 – 2,500 Students',
-  '2,500+ Students',
+  'Below 250 Students',
+  '250–500 Students',
+  '501–1,000 Students',
+  '1,001–2,000 Students',
+  '2,001–5,000 Students',
+  'Above 5,000 Students',
 ] as const;
 
 export const enquirySchema = z.object({

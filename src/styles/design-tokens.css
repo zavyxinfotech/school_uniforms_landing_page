@@ -24,4 +24,15 @@
   --hero-eyebrow-bg: #FFF1AC;
   --hero-curve-blue: #7B96E8;
   --hero-border: #CBD3E6;
+
+  /* Quotation Section Design Tokens */
+  --quote-navy: #09265A;
+  --quote-deep-navy: #071C45;
+  --quote-secondary-navy: #153A76;
+  --quote-yellow: #FFD522;
+  --quote-bg-lavender: #F3F3FF;
+  --quote-form-bg: #FFFFFF;
+  --quote-text-primary: #10234B;
+  --quote-text-secondary: #66718A;
+  --quote-input-border: #DDE1EC;
 }
