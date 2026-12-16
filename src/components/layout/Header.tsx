@@ -6,11 +6,6 @@ import { Container } from '../ui/Container';
 export function Header() {
   const scrollToSection = useScrollToSection();
 
-  const whatsappNumber = contactConfig.whatsappNumber || '917550067704';
-  const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    contactConfig.whatsappPrefill
-  )}`;
-
   return (
     <header className="sticky top-0 z-40 border-b border-[#E3E6F5] bg-[#F4F3FF] shadow-[0_2px_12px_rgba(16,35,79,0.05)]">
       <Container>
@@ -55,39 +50,17 @@ export function Header() {
             </button>
           </nav>
 
-          {/* Mobile Navigation (Borderless, background-free Phone + WhatsApp outline icons) */}
+          {/* Mobile Navigation (Phone icon only — WhatsApp icon hidden on mobile) */}
           <nav
-            className="flex items-center gap-3 md:hidden"
+            className="flex items-center md:hidden"
             aria-label="Mobile quick contact"
           >
             <a
               href={contactConfig.primaryPhone.href}
               aria-label={`Call TeesZone at ${contactConfig.primaryPhone.display}`}
-              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center text-[#10234F] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-end text-[#10234F] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
             >
               <Phone className="h-[21px] w-[21px] stroke-[1.7]" aria-hidden="true" />
-            </a>
-
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat with TeesZone on WhatsApp"
-              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center text-[#10234F] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-[22px] w-[22px]"
-                aria-hidden="true"
-              >
-                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
-                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
-              </svg>
             </a>
           </nav>
         </div>
