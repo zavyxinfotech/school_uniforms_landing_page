@@ -12,7 +12,6 @@ export interface EnquiryFormData {
 
 export interface EnquirySubmissionResult {
   success: boolean;
-  mode: 'production' | 'demo';
   message: string;
   referenceId?: string;
 }

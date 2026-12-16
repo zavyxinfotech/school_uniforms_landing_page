@@ -1,88 +1,86 @@
+import { getSupabaseClient } from '../lib/supabase';
 import type { EnquiryFormData, EnquirySubmissionResult } from '../types/enquiry';
 
+let isRequestInFlight = false;
+let lastSubmittedSignature = '';
+let lastSubmittedAt = 0;
+
+const DUPLICATE_WINDOW_MS = 15_000;
+
+function generateEnquiryId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  // Fallback RFC4122 v4 UUID generator
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
 /**
- * Submits a school uniform quotation enquiry.
- *
- * Production mode:
- *   Set `VITE_ENQUIRY_API_URL` in `.env` to your backend endpoint (e.g. serverless API,
- *   Formspree, or CRM webhook). This function sends a JSON POST request with the
- *   validated enquiry payload.
- *
- * Demo mode (when `VITE_ENQUIRY_API_URL` is not configured):
- *   Validates the payload client-side, simulates a brief network request, and returns
- *   a clearly labeled demo confirmation so no fake production submission is implied.
+ * Submits a validated school uniform quotation enquiry directly to Supabase
+ * (`public.school_uniform_enquiries` with anonymous INSERT-only RLS).
  */
 export async function submitSchoolEnquiry(
   payload: EnquiryFormData
 ): Promise<EnquirySubmissionResult> {
-  // Honeypot spam check: silently reject bots without calling backend
+  // Honeypot anti-spam check
   if (payload.website && payload.website.trim().length > 0) {
-    return {
-      success: false,
-      mode: 'demo',
-      message: 'Submission rejected by spam protection.',
-    };
+    throw new Error('Submission rejected by spam protection.');
   }
 
-  const apiUrl = (import.meta.env.VITE_ENQUIRY_API_URL || '').trim();
+  if (isRequestInFlight) {
+    throw new Error('Your enquiry is already being submitted. Please wait a moment.');
+  }
 
-  const { website: _honeypot, ...sanitizedPayload } = payload;
+  const sanitized = {
+    institution_name: payload.institutionName.trim(),
+    contact_person: payload.contactPerson.trim(),
+    mobile_number: payload.mobileNumber.trim(),
+    email: payload.emailAddress.trim().toLowerCase(),
+    city_district: payload.cityDistrict.trim(),
+    apparel_requirements: payload.apparelRequirements.map((item) => item.trim()).filter(Boolean),
+    student_strength: payload.studentStrength.trim(),
+    additional_information: payload.additionalInformation?.trim() || null,
+  };
 
-  if (!apiUrl) {
-    await new Promise((resolve) => setTimeout(resolve, 650));
+  const signature = JSON.stringify(sanitized);
+  const now = Date.now();
+  if (signature === lastSubmittedSignature && now - lastSubmittedAt < DUPLICATE_WINDOW_MS) {
+    throw new Error(
+      'This enquiry was just submitted. Please wait a moment before submitting again.'
+    );
+  }
 
-    if (import.meta.env.DEV) {
-      console.info('[TeesZone Demo Mode] Enquiry payload validated:', sanitizedPayload);
+  isRequestInFlight = true;
+  try {
+    const supabase = getSupabaseClient();
+    const enquiryId = generateEnquiryId();
+
+    const { error } = await supabase.from('school_uniform_enquiries').insert({
+      id: enquiryId,
+      ...sanitized,
+      status: 'new',
+    });
+
+    if (error) {
+      throw new Error(
+        `Unable to save your enquiry right now (${error.message}). Please try again or call 7550067704.`
+      );
     }
+
+    lastSubmittedSignature = signature;
+    lastSubmittedAt = Date.now();
 
     return {
       success: true,
-      mode: 'demo',
       message:
-        'Demo Mode: Your enquiry passed validation, but no backend API endpoint (VITE_ENQUIRY_API_URL) is configured yet. Please configure VITE_ENQUIRY_API_URL or contact TeesZone directly at 7550067704.',
-      referenceId: `DEMO-${Date.now().toString().slice(-6)}`,
+        'Thank you! Your school uniform quotation enquiry has been submitted. Our institutional apparel team will contact you shortly.',
+      referenceId: `TZ-${enquiryId.slice(0, 8).toUpperCase()}`,
     };
+  } finally {
+    isRequestInFlight = false;
   }
-
-  const response = await fetch(apiUrl, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify({
-      ...sanitizedPayload,
-      campaign: 'School Uniforms 2027-28',
-      submittedAt: new Date().toISOString(),
-    }),
-  });
-
-  if (!response.ok) {
-    let errorDetail = `Server responded with status ${response.status}.`;
-    try {
-      const data = (await response.json()) as { message?: string; error?: string };
-      if (data.message || data.error) {
-        errorDetail = data.message || data.error || errorDetail;
-      }
-    } catch {
-      // Ignore JSON parse failures on non-JSON error responses
-    }
-    throw new Error(errorDetail);
-  }
-
-  let referenceId: string | undefined;
-  try {
-    const data = (await response.json()) as { referenceId?: string; id?: string };
-    referenceId = data.referenceId || data.id;
-  } catch {
-    // Response may be empty 200/204
-  }
-
-  return {
-    success: true,
-    mode: 'production',
-    message:
-      'Thank you! Your school uniform quotation enquiry has been submitted. Our institutional apparel team will contact you shortly.',
-    referenceId,
-  };
 }

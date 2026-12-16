@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
-  Info,
   Loader2,
   Mail,
   MapPin,
@@ -67,7 +66,7 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
     try {
       const result = await submitSchoolEnquiry(data);
       setSubmissionResult(result);
-      trackEvent('school_enquiry_submit', { mode: result.mode });
+      trackEvent('school_enquiry_submit', { status: 'success' });
       if (result.success) {
         reset();
       }
@@ -113,24 +112,11 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
         {submissionResult?.success && (
           <div
             role="status"
-            className={cn(
-              'mb-5 flex items-start gap-3 rounded-xl border p-4 text-[13.5px]',
-              submissionResult.mode === 'production'
-                ? 'border-success/30 bg-success/10 text-[#10234B]'
-                : 'border-amber-300 bg-amber-50 text-amber-950'
-            )}
+            className="mb-5 flex items-start gap-3 rounded-xl border border-success/30 bg-success/10 p-4 text-[13.5px] text-[#10234B]"
           >
-            {submissionResult.mode === 'production' ? (
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
-            ) : (
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
-            )}
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
             <div>
-              <p className="font-medium">
-                {submissionResult.mode === 'production'
-                  ? 'Enquiry Submitted Successfully'
-                  : 'Demo Mode — Validation Passed'}
-              </p>
+              <p className="font-medium">Enquiry Submitted Successfully</p>
               <p className="mt-1 leading-relaxed">{submissionResult.message}</p>
               {submissionResult.referenceId && (
                 <p className="mt-1 text-xs font-medium opacity-80">
