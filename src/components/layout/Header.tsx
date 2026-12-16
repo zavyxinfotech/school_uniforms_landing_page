@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Phone } from 'lucide-react';
 import { contactConfig } from '../../config/contact';
 import { useScrollToSection } from '../../hooks/useScrollToSection';
@@ -6,28 +5,14 @@ import { Container } from '../ui/Container';
 
 export function Header() {
   const scrollToSection = useScrollToSection();
-  const [isScrolled, setIsScrolled] = useState(false);
 
   const whatsappNumber = contactConfig.whatsappNumber || '917550067704';
   const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     contactConfig.whatsappPrefill
   )}`;
 
-  useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 36);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        isScrolled ? 'bg-[#F4F3FF]/88 backdrop-blur-md' : 'bg-transparent'
-      }`}
-    >
+    <header className="sticky top-0 z-50 bg-[#F3F1FF]">
       <Container>
         <div className="flex h-16 items-center justify-between gap-2 sm:h-[74px] sm:gap-4">
           <a
@@ -37,7 +22,7 @@ export function Header() {
               scrollToSection('#hero');
             }}
             aria-label="TeesZone Home"
-            className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F] focus-visible:ring-offset-2"
+            className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172747] focus-visible:ring-offset-2"
           >
             <img
               src="/images/teeszone-logo.png"
@@ -55,16 +40,16 @@ export function Header() {
           >
             <a
               href={contactConfig.primaryPhone.href}
-              className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[14.5px] font-medium tracking-[0.01em] text-[#10234F] transition-colors duration-200 hover:text-[#A10C48] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[14.5px] font-medium tracking-[0.01em] text-[#172747] transition-colors duration-200 hover:text-[#94152F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172747] focus-visible:ring-offset-2"
             >
-              <Phone className="h-4 w-4 stroke-[1.75] text-[#10234F]" aria-hidden="true" />
+              <Phone className="h-4 w-4 stroke-[1.75] text-[#172747]" aria-hidden="true" />
               <span>{contactConfig.primaryPhone.display}</span>
             </a>
 
             <button
               type="button"
               onClick={() => scrollToSection('#enquiry-form', 'input[name="institutionName"]')}
-              className="inline-flex min-h-[42px] items-center justify-center whitespace-nowrap rounded-lg bg-[#FFD51C] px-5 py-2.5 text-[14px] font-medium text-[#10234F] shadow-[0_2px_8px_rgba(255,213,28,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F5C800] hover:shadow-[0_6px_16px_rgba(255,213,28,0.36)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F] focus-visible:ring-offset-2"
+              className="inline-flex min-h-[42px] items-center justify-center whitespace-nowrap rounded-lg bg-[#FFD51C] px-5 py-2.5 text-[14px] font-medium text-[#172747] shadow-[0_2px_8px_rgba(255,213,28,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F5C800] hover:shadow-[0_6px_16px_rgba(255,213,28,0.36)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172747] focus-visible:ring-offset-2"
             >
               Request a Quotation
             </button>
@@ -78,7 +63,7 @@ export function Header() {
             <a
               href={contactConfig.primaryPhone.href}
               aria-label={`Call TeesZone at ${contactConfig.primaryPhone.display}`}
-              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center text-[#10234F] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
+              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center text-[#172747] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172747]"
             >
               <Phone
                 className="animate-phone-ring h-[21px] w-[21px] stroke-[1.7]"
@@ -91,7 +76,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with TeesZone on WhatsApp"
-              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center text-[#10234F] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10234F]"
+              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center text-[#172747] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172747]"
             >
               <svg
                 viewBox="0 0 24 24"
