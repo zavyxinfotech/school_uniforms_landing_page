@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { SchoolEnquiryForm } from '../forms/SchoolEnquiryForm';
-import { Container } from '../ui/Container';
 import { PromotionalPanel } from './quotation/PromotionalPanel';
 
 export function EnquirySection() {
@@ -37,18 +36,16 @@ export function EnquirySection() {
       ref={sectionRef}
       id="enquiry-form"
       aria-label="Academic year campaign and quotation enquiry"
-      className="scroll-mt-20 bg-[#F4F3FF] py-8 sm:py-10 lg:py-12"
+      className="w-full scroll-mt-20 border-b border-[#DDE1EC] bg-white"
     >
-      <Container>
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-0">
-          <div className="lg:w-[38%] lg:shrink-0">
-            <PromotionalPanel isVisible={isVisible} />
-          </div>
-          <div className="lg:w-[62%] lg:flex-1">
-            <SchoolEnquiryForm isVisible={isVisible} />
-          </div>
+      <div className="flex w-full flex-col lg:flex-row lg:items-stretch">
+        <div className="w-full lg:w-[38%] lg:shrink-0">
+          <PromotionalPanel isVisible={isVisible} />
         </div>
-      </Container>
+        <div className="w-full lg:w-[62%] lg:flex-1">
+          <SchoolEnquiryForm isVisible={isVisible} />
+        </div>
+      </div>
     </section>
   );
 }

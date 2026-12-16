@@ -1,4 +1,3 @@
-import { BackToTop } from './components/floating/BackToTop';
 import { WhatsAppButton } from './components/floating/WhatsAppButton';
 import { ContactStrip } from './components/layout/ContactStrip';
 import { Footer } from './components/layout/Footer';
@@ -15,7 +14,7 @@ export function App() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-ink">
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-hidden">
         <HeroVideoSection />
         <HeroSection />
         <SolutionsSection />
@@ -27,7 +26,6 @@ export function App() {
       </main>
       <Footer />
       <WhatsAppButton />
-      <BackToTop />
     </div>
   );
 }

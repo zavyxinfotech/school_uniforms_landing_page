@@ -32,7 +32,7 @@ export function ServiceTextOverlay({ isPlaying }: ServiceTextOverlayProps) {
   return (
     <div
       aria-live="polite"
-      className="service-text-overlay pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center pl-14 pr-4 sm:bottom-5 sm:px-20 lg:bottom-7"
+      className="service-text-overlay pointer-events-none absolute inset-x-0 bottom-7 z-20 flex justify-center pl-14 pr-4 sm:bottom-10 sm:px-20 lg:bottom-12"
     >
       <div className="overflow-hidden py-1">
         <p

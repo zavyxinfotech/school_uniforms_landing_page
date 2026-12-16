@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function SolutionsSection() {
   const stageWrapperRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [prefersReducedMotion] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -33,9 +34,9 @@ export function SolutionsSection() {
         scrollTrigger: {
           trigger: stage,
           start: 'top 76px',
-          end: () => `+=${window.innerHeight * 2.4}`,
+          end: () => `+=${window.innerHeight * 2.2}`,
           pin: true,
-          scrub: 0.75,
+          scrub: 0.7,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -45,6 +46,7 @@ export function SolutionsSection() {
             );
             if (currentIndex !== lastSlideIndex) {
               lastSlideIndex = currentIndex;
+              setActiveSlideIndex(currentIndex);
               setExpandedId(null);
             }
           },
@@ -81,12 +83,12 @@ export function SolutionsSection() {
   return (
     <section
       id="solutions"
-      className="relative scroll-mt-20 bg-[#F4F3FF] pt-10 pb-8 sm:pt-12 sm:pb-10 lg:pt-14 lg:pb-12"
+      className="relative scroll-mt-20 bg-[#F4F3FF] pt-10 pb-6 sm:pt-12 sm:pb-8 lg:pt-14 lg:pb-10"
     >
       {/* Top-Left Aligned Heading Outside the Full-Width Showcase */}
-      <Container className="mb-6 sm:mb-8 lg:mb-10">
+      <Container className="mb-5 sm:mb-7 lg:mb-8">
         <div className="text-left">
-          <h2 className="relative inline-block text-[28px] font-light leading-[1.22] tracking-[-0.02em] text-[#10234F] sm:text-[36px] lg:text-[42px]">
+          <h2 className="relative inline-block text-[26px] font-light leading-[1.22] tracking-[-0.02em] text-[#10234F] sm:text-[34px] lg:text-[40px]">
             <span>Complete School Apparel Solutions</span>
             <br />
             <span className="relative inline-block">
@@ -112,15 +114,16 @@ export function SolutionsSection() {
 
       {/* Full-Width Scroll-Driven Showcase Below Heading */}
       {prefersReducedMotion ? (
-        <div className="w-full space-y-6">
+        <div className="w-full space-y-5">
           {solutionsData.map((solution, index) => (
             <div
               key={solution.id}
-              className="h-[380px] w-full overflow-hidden sm:h-[460px] lg:h-[560px]"
+              className="h-[340px] w-full overflow-hidden sm:h-[440px] lg:h-[540px]"
             >
               <ShowcaseCard
                 solution={solution}
                 isFirst={index === 0}
+                isActiveSlide={true}
                 isMobileExpanded={expandedId === solution.id}
                 onToggleMobileExpand={() => handleToggleMobileExpand(solution.id)}
               />
@@ -130,7 +133,7 @@ export function SolutionsSection() {
       ) : (
         <div
           ref={stageWrapperRef}
-          className="relative h-[430px] w-full overflow-hidden sm:h-[520px] lg:h-[calc(100vh-110px)] lg:min-h-[480px] lg:max-h-[680px]"
+          className="relative h-[340px] w-full overflow-hidden min-[375px]:h-[370px] sm:h-[460px] lg:h-[calc(100vh-110px)] lg:min-h-[460px] lg:max-h-[640px]"
         >
           {solutionsData.map((solution, index) => (
             <div
@@ -144,6 +147,7 @@ export function SolutionsSection() {
               <ShowcaseCard
                 solution={solution}
                 isFirst={index === 0}
+                isActiveSlide={activeSlideIndex === index}
                 isMobileExpanded={expandedId === solution.id}
                 onToggleMobileExpand={() => handleToggleMobileExpand(solution.id)}
               />

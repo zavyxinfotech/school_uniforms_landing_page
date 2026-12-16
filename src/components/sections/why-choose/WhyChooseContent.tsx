@@ -9,10 +9,11 @@ export function WhyChooseContent() {
         <span>WHY CHOOSE TEESZONE</span>
       </div>
 
-      {/* Lightweight Editorial Two-Line Headline */}
-      <h2 className="mt-4 text-[26px] font-light leading-[1.2] tracking-[-0.02em] text-[#13254F] sm:text-[32px] lg:text-[36px] xl:text-[40px]">
-        <span className="block">More Than Uniforms.</span>
-        <span className="block">A Complete Apparel Partnership.</span>
+      {/* Headline: 1 single line on desktop, 2 lines on mobile */}
+      <h2 className="mt-4 text-[22px] font-light leading-[1.22] tracking-[-0.02em] text-[#13254F] min-[375px]:text-[24px] sm:text-[30px] lg:whitespace-nowrap lg:text-[32px] xl:text-[38px] 2xl:text-[42px]">
+        <span>More Than Uniforms.</span>
+        <br className="lg:hidden" />
+        <span className="lg:ml-2">A Complete Apparel Partnership.</span>
       </h2>
 
       {/* Yellow Underline Below Heading */}
@@ -21,7 +22,7 @@ export function WhyChooseContent() {
         viewBox="0 0 220 14"
         fill="none"
         preserveAspectRatio="none"
-        className="mt-2.5 h-2.5 w-44 sm:w-52 lg:w-56"
+        className="mt-2.5 h-2.5 w-44 sm:w-52 lg:w-64"
       >
         <path
           d="M 3 10 C 70 3, 152 3, 217 8"

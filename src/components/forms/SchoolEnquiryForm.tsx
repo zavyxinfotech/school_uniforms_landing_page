@@ -87,7 +87,7 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
     >
       <div>
         {/* Form Header */}
-        <div className="mb-3.5">
+        <div className="mb-4">
           <h3 className="relative inline-block text-[21px] font-light tracking-[-0.015em] text-[#10234B] sm:text-[24px]">
             <span>Request a School Uniform Quotation</span>
             <svg
@@ -104,9 +104,6 @@ export function SchoolEnquiryForm({ isVisible = true }: SchoolEnquiryFormProps) 
               />
             </svg>
           </h3>
-          <p className="mt-1 text-[13.5px] font-normal text-[#66718A] sm:text-[14px]">
-            Submit your requirements and our team will contact you.
-          </p>
         </div>
 
         {submissionResult?.success && (
